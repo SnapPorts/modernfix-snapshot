@@ -12,7 +12,7 @@ import static net.minecraft.commands.Commands.literal;
 public class ModernFixCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("modernfix")
-                .then(literal("mcfunctions").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                .then(literal("mcfunctions").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
                         .executes(context -> {
                             ServerLevel level = context.getSource().getLevel();
                             if(level == null) {

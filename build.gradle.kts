@@ -1,11 +1,11 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version("1.15-SNAPSHOT")
+    id("net.fabricmc.fabric-loom") version("1.19.7")
 }
 
-val minecraft_version = "26.4-snapshot-1"
+val minecraft_version = "26.4.1"
 
 group = "org.embeddedt"
-version = "5.26.0+mc26.4-snapshot-1"
+version = "5.26.0+mc26.4.1"
 
 base.archivesName = "modernfix-fabric"
 
@@ -32,8 +32,8 @@ val embed by configurations.creating {
 
 dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
-    implementation("net.fabricmc:fabric-loader:0.18.5")
-    implementation("net.fabricmc.fabric-api:fabric-api:0.161.1+26.4")
+    implementation("net.fabricmc:fabric-loader:0.20.1")
+    implementation("net.fabricmc.fabric-api:fabric-api:0.170.0+26.4.1")
 
     implementation(project(":annotations"))
     embed(project(":annotations"))

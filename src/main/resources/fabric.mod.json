@@ -31,7 +31,7 @@
     "modernfix-modernfix.mixins.json"
   ],
   "depends": {
-    "minecraft": [">=26.4-snapshot-1", ">=26.4-alpha.1", ">=26.1"],
+    "minecraft": "~26.4.1",
     "fabricloader": ">=0.16.10"
   }
 }

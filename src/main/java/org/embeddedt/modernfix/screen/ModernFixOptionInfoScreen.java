@@ -22,7 +22,7 @@ public class ModernFixOptionInfoScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        this.addRenderableWidget(new Button.Builder(CommonComponents.GUI_DONE, (button) -> {
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, (button) -> {
             this.onClose();
         }).pos(this.width / 2 - 100, this.height - 29).size(200, 20).build());
     }
@@ -40,8 +40,8 @@ public class ModernFixOptionInfoScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, 16777215);
         this.drawMultilineString(guiGraphics, this.minecraft.font, description, 10, 50);
     }

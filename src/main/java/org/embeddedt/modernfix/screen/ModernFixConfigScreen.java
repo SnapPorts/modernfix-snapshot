@@ -25,10 +25,10 @@ public class ModernFixConfigScreen extends Screen {
         this.optionList = new OptionList(this, this.minecraft);
         this.optionList.setScrollAmount(lastScrollAmount);
         this.addWidget(this.optionList);
-        this.wikiButton = new Button.Builder(Component.translatable("modernfix.config.wiki"), (arg) -> {
+        this.wikiButton = Button.builder(Component.translatable("modernfix.config.wiki"), (arg) -> {
             net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow(this, java.net.URI.create("https://github.com/embeddedt/ModernFix/wiki/Summary-of-Patches"));
         }).pos(this.width / 2 - 155, this.height - 29).size(150, 20).build();
-        this.doneButton = new Button.Builder(CommonComponents.GUI_DONE, (arg) -> {
+        this.doneButton = Button.builder(CommonComponents.GUI_DONE, (arg) -> {
             this.onClose();
         }).pos(this.width / 2 - 155 + 160, this.height - 29).size(150, 20).build();
         this.addRenderableWidget(this.wikiButton);
@@ -41,9 +41,9 @@ public class ModernFixConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.optionList.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.optionList.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, -1);
         this.doneButton.setMessage(madeChanges ? Component.translatable("modernfix.config.done_restart") : CommonComponents.GUI_DONE);
     }
